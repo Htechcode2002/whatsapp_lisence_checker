@@ -442,6 +442,11 @@ export default function Home() {
                 公告管理
               </Button>
             </Link>
+            <Link href="/complaints">
+              <Button size="lg" variant="outline" className="bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-100 font-semibold cursor-pointer">
+                📢 投诉反馈管理
+              </Button>
+            </Link>
             <Button size="lg" variant="ghost" className="text-rose-500 hover:text-rose-600 hover:bg-rose-50 font-bold cursor-pointer" onClick={handleLogout}>
               登出
             </Button>
