@@ -72,6 +72,57 @@ export async function GET(request) {
   }
 }
 
+function escapeHtml(text) {
+  return String(text || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+async function notifyTelegramComplaint({ id, authorName, category, content, fingerprint }) {
+  const botToken = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!botToken || !chatId) return;
+
+  const categoryEmoji =
+    category === 'Bug' ? '🐛' :
+    category === 'Suggestion' ? '💡' :
+    category === 'Complaint' ? '😡' : '💬';
+
+  const msg = [
+    `📢 <b>ChatOwl 新投诉 / 反馈通知</b>`,
+    ``,
+    `🆔 <b>编号:</b> #${id}`,
+    `👤 <b>用户:</b> ${escapeHtml(authorName)}`,
+    `🏷️ <b>分类:</b> ${categoryEmoji} ${escapeHtml(category)}`,
+    fingerprint ? `💻 <b>设备:</b> <code>${escapeHtml(fingerprint.slice(0, 12))}</code>` : null,
+    ``,
+    `📝 <b>内容:</b>`,
+    escapeHtml(content),
+    ``,
+    `🔗 <a href="https://www.htechcode.xyz/complaints">前往后台查看并回复</a>`
+  ].filter(Boolean).join('\n');
+
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: msg,
+        parse_mode: 'HTML',
+        disable_web_page_preview: true
+      })
+    });
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => '');
+      console.error('[TELEGRAM] Failed to send notification:', res.status, errBody);
+    }
+  } catch (err) {
+    console.error('[TELEGRAM] Network error sending notification:', err.message);
+  }
+}
+
 // POST: Submit a private complaint/feedback (stored with sender's hardware_fingerprint)
 export async function POST(request) {
   try {
@@ -111,6 +162,15 @@ export async function POST(request) {
        FROM complaints WHERE id = ?`,
       [result.insertId]
     );
+
+    // Send Telegram notification (non-blocking error handling, awaited so serverless function doesn't exit early)
+    await notifyTelegramComplaint({
+      id: result.insertId,
+      authorName,
+      category,
+      content: rawContent,
+      fingerprint: rawFingerprint
+    });
 
     return NextResponse.json(
       { success: true, data: insertedRows[0] || null },
