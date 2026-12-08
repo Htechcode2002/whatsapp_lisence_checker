@@ -1,8 +1,8 @@
-version: 0.0.9
+version: 0.0.10
 files:
-  - url: https://github.com/Htechcode2002/whatsapp_lisence_checker/releases/download/v0.0.9/ChatOwl.Setup.0.0.9.exe
-    sha512: p8HGwYuVtOoOzhDwnDwmGZX27IOyTY4qDbfZOSIPKMt1y5KcfJuZU0rN1Ib26f/HWr9YsgtqZqcTeIlLuRiQXQ==
-    size: 122917953
-path: ChatOwl Setup 0.0.9.exe
-sha512: p8HGwYuVtOoOzhDwnDwmGZX27IOyTY4qDbfZOSIPKMt1y5KcfJuZU0rN1Ib26f/HWr9YsgtqZqcTeIlLuRiQXQ==
-releaseDate: '2026-08-09T08:25:01.484Z'
+  - url: https://github.com/Htechcode2002/whatsapp_lisence_checker/releases/download/v0.0.10/ChatOwl.Setup.0.0.10.exe
+    sha512: m1dueJSPApfU+9VSIK2k/wgbYQGCwgMs1Fkssgtojc6jc7pDa9j9cmDmv5nfwTzA2cDf5JTtgrUB5sMCKjbBpQ==
+    size: 122728961
+path: ChatOwl Setup 0.0.10.exe
+sha512: m1dueJSPApfU+9VSIK2k/wgbYQGCwgMs1Fkssgtojc6jc7pDa9j9cmDmv5nfwTzA2cDf5JTtgrUB5sMCKjbBpQ==
+releaseDate: '2026-12-08T15:58:22.179Z'
