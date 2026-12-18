@@ -229,7 +229,7 @@ export async function POST(request) {
 
     // Build safe system prompt
     let systemPrompt = customPrompt || 'You are a polite, professional customer service assistant for a licensed lending company in Malaysia. Reply concisely in the same language the customer uses (Chinese, English, or Bahasa Melayu).';
-    systemPrompt += '\n\nSTRICT RULES:\n- Keep replies short (1-3 sentences), polite, and natural for WhatsApp.\n- Never threaten, insult, harass, or use aggressive language.\n- Never invent payment amounts, due dates, bank accounts, or promise interest waivers/extensions.\n- Reply ONLY with the exact message text to send to the customer (no quotes, no labels).';
+    systemPrompt += '\n\nSTRICT RULES:\n- Keep replies short (1-3 sentences), polite, and natural for WhatsApp.\n- Never threaten, insult, harass, or use aggressive language.\n- Never invent payment amounts, due dates, bank accounts, or promise interest waivers/extensions.\n- If the message is clearly spam, a random promotional link, Telegram/crypto/channel invite, or unrelated blast ad, reply ONLY with the single word: SKIP\n- Reply ONLY with the exact message text to send to the customer (no quotes, no labels).';
 
     if (contactContext && Object.keys(contactContext).length > 0) {
       const ctxLines = Object.entries(contactContext)
