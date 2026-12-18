@@ -23,11 +23,20 @@ function loadEnv() {
 async function run() {
   loadEnv();
   
+  const host = process.env.DB_HOST;
+  const port = Number(process.env.DB_PORT || 3306);
+  const useSsl =
+    process.env.DB_SSL === 'true' ||
+    (host && host.endsWith('.tidbcloud.com')) ||
+    port === 4000;
+
   const pool = mysql.createPool({
-    host: process.env.DB_HOST,
+    host,
+    port,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
+    ...(useSsl ? { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true } } : {}),
   });
 
   try {
